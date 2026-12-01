@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Atualizar o combo do upsell para 4 cursos: R$110 separados, R$37 no combo e economia de R$73.
+- [ ] Verificar o checkout com cartão; a ativação da adquirência depende do suporte da MedusaPay.
+
 - [x] Corrigir endereços dos quatro prints e da foto de amendoim para Netlify; carregamento validado no navegador, nova implantação externa necessária.
 
 - [x] Atualizar suporte, prints Isabela/Fernanda/Letícia/Rachel e remover espaço VSL.

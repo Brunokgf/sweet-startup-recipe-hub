@@ -3,31 +3,27 @@ import { useEffect, useState } from "react";
 import { Check, Copy, Loader2 } from "lucide-react";
 import { loadOrder, saveOrder, upsellEligible, type Order } from "@/lib/order";
 import { useReturnAfterPay } from "@/lib/use-return-after-pay";
+import {
+  COMBO_COURSES,
+  COMBO_PRICE_CENTS,
+  COMBO_PRODUCT_TITLE,
+  COMBO_RECIPE_COUNT,
+} from "@/lib/combo-offer";
 
 export const Route = createFileRoute("/oferta-especial")({
   component: Upsell,
   head: () => ({
     meta: [
-      { title: "Oferta Única — Combo de Cursos Extras" },
-      { name: "description", content: "Oferta exclusiva: leve 7 cursos extras de doces lucrativos por R$67." },
-      { property: "og:title", content: "Oferta Única — Combo de Cursos Extras" },
-      { property: "og:description", content: "Oferta exclusiva: leve 7 cursos extras de doces lucrativos por R$67." },
+      { title: "Oferta Única — Combo de 4 Cursos Extras" },
+      { name: "description", content: "Oferta exclusiva: leve 4 cursos extras de doces lucrativos por R$37." },
+      { property: "og:title", content: "Oferta Única — Combo de 4 Cursos Extras" },
+      { property: "og:description", content: "Oferta exclusiva: leve 4 cursos extras de doces lucrativos por R$37." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
 });
-
-const COMBO = [
-  "Bolo de Pote Lucrativo (+30 receitas)",
-  "Mousse Lucrativo (+20 receitas)",
-  "Cheesecake no Pote (+25 receitas)",
-  "Bolos Caseiros (+25 receitas)",
-  "Caldas e Coberturas (+15 receitas)",
-  "Iogurte Caseiro (+20 receitas)",
-  "Curso Rocambole Lucrativo (+15 receitas)",
-];
 
 function Upsell() {
   const navigate = useNavigate();
@@ -59,7 +55,11 @@ function Upsell() {
       const res = await fetch("/api/public/medusapay/create-pix", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...order.customer, amount: 6700, productTitle: "Combo 7 Cursos Extras (upsell)" }),
+        body: JSON.stringify({
+          ...order.customer,
+          amount: COMBO_PRICE_CENTS,
+          productTitle: `${COMBO_PRODUCT_TITLE} (upsell)`,
+        }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) throw new Error("Não foi possível gerar o PIX agora. Tente novamente.");
@@ -76,7 +76,7 @@ function Upsell() {
     saveOrder({
       ...order,
       upsellDecided: true,
-      items: [...order.items, { title: "Combo 7 Cursos Extras", cents: 6700, charge: "upsell" }],
+      items: [...order.items, { title: COMBO_PRODUCT_TITLE, cents: COMBO_PRICE_CENTS, charge: "upsell" }],
     });
     navigate({ to: "/pagamento-concluido" });
   };
@@ -90,31 +90,31 @@ function Upsell() {
       <div className="mx-auto max-w-lg rounded-2xl bg-gradient-to-br from-[#4a2c18] to-[#3d2314] p-6 text-center shadow-xl ring-1 ring-amber-500/30 sm:p-8">
         <p className="text-2xl font-black text-amber-300">🎉 Seu acesso ao Brigadeiro Gourmet está garantido!</p>
         <p className="mt-3 text-sm text-amber-200/80">
-          Antes de continuar, uma oferta única (só aparece agora, não vai aparecer de novo):
+          Antes de continuar, preparamos uma condição especial para quem acabou de comprar:
         </p>
         <h1 className="mt-5 text-xl font-black uppercase text-amber-100">
-          Leve TODOS os cursos extras com quase 60% de desconto
+          Complete seu cardápio com 4 cursos extras por apenas R$37
         </h1>
         <p className="mt-3 text-sm text-amber-200/80">
-          Você acabou de garantir o Brigadeiro Gourmet. Que tal completar seu cardápio de vendas com 7 cursos extras e virar referência em doces na sua região?
+          Se você quiser oferecer mais opções às suas clientes, este combo reúne novas receitas para vender com um investimento que cabe no bolso.
         </p>
         <ul className="mt-5 space-y-2 text-left text-sm">
-          {COMBO.map((c) => (
+          {COMBO_COURSES.map((c) => (
             <li key={c} className="flex gap-2"><span>✅</span>{c}</li>
           ))}
         </ul>
         <div className="mt-6 rounded-xl bg-[#2a160a]/60 p-4 ring-1 ring-amber-500/30">
-          <p className="text-sm text-amber-200/70">Valor separado: <span className="line-through">R$ 164,00</span></p>
-          <p className="text-2xl font-black text-amber-300">Hoje, só nesse combo: R$ 67,00</p>
+          <p className="text-sm text-amber-200/70">Valor separado: <span className="line-through">R$ 110,00</span></p>
+          <p className="text-2xl font-black text-amber-300">Hoje, só nesse combo: R$ 37,00</p>
           <p className="mt-2 text-xs text-amber-200/80">
-            Você economiza R$ 97,00 — e ainda leva mais de 150 receitas extras pra diversificar seu cardápio.
+            Você economiza R$ 73,00 e leva {COMBO_RECIPE_COUNT} receitas extras para diversificar seu cardápio.
           </p>
         </div>
 
         {!pix ? (
           <>
             <p className="mt-5 text-[11px] font-semibold text-amber-300/80">
-              ⚠️ Essa é uma cobrança adicional de R$67, separada do pedido que você já fez.
+              ⚠️ Essa é uma cobrança adicional de R$37, separada do pedido que você já fez. Sem mensalidade.
             </p>
             {error && <p className="mt-3 text-sm text-amber-100">{error}</p>}
             <button
@@ -122,7 +122,7 @@ function Upsell() {
               disabled={loading}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 py-4 text-sm font-black uppercase text-[#2a160a] shadow-lg disabled:opacity-60"
             >
-              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "SIM, QUERO O COMBO POR R$67 🔥"}
+              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "SIM, QUERO O COMBO POR R$37 🔥"}
             </button>
             <button onClick={goBack} className="mt-4 block w-full text-center text-xs text-amber-200/70 underline">
               Voltar para a página anterior
@@ -130,7 +130,7 @@ function Upsell() {
           </>
         ) : (
           <div className="mt-6">
-            <p className="font-bold text-amber-300">Pague R$ 67,00 com PIX (cobrança adicional)</p>
+            <p className="font-bold text-amber-300">Pague R$ 37,00 com PIX (cobrança adicional)</p>
             <img
               src={
                 pix.qrCodeBase64
