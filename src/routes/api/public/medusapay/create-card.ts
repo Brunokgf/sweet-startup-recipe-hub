@@ -108,12 +108,11 @@ export const Route = createFileRoute("/api/public/medusapay/create-card")({
           }
 
           if (!res.ok) {
+            console.error("MedusaPay card error", res.status, json);
             return Response.json(
               {
                 error:
                   "Não foi possível processar o cartão. Confira os dados ou tente outro cartão.",
-                status: res.status,
-                details: json,
               },
               { status: 502 },
             );

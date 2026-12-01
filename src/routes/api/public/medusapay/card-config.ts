@@ -29,8 +29,9 @@ export const Route = createFileRoute("/api/public/medusapay/card-config")({
 
           const json: any = await res.json().catch(() => null);
           if (!res.ok) {
+            console.error("MedusaPay card error", res.status, json);
             return Response.json(
-              { error: "MedusaPay error", status: res.status, details: json },
+              { error: "Pagamento com cartão indisponível no momento." },
               { status: 502 },
             );
           }
