@@ -6,7 +6,7 @@ export const COMBO_COURSES = [
 ] as const;
 
 export const COMBO_SEPARATE_CENTS = 11000;
-export const COMBO_PRICE_CENTS = 3700;
+export const COMBO_PRICE_CENTS = 4600;
 export const COMBO_SAVINGS_CENTS = COMBO_SEPARATE_CENTS - COMBO_PRICE_CENTS;
 export const COMBO_RECIPE_COUNT = 90;
 export const COMBO_PRODUCT_TITLE = "Combo 4 Cursos Extras";

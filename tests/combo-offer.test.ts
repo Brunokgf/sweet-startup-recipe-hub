@@ -8,13 +8,13 @@ import {
 } from "../src/lib/combo-offer";
 
 describe("oferta do combo", () => {
-  it("cobra R$37 pelo combo", () => {
-    expect(COMBO_PRICE_CENTS).toBe(3700);
+  it("cobra R$46 pelo combo", () => {
+    expect(COMBO_PRICE_CENTS).toBe(4600);
   });
 
-  it("mostra R$110 nos cursos separados e economia de R$73", () => {
+  it("mostra R$110 nos cursos separados e economia de R$64", () => {
     expect(COMBO_SEPARATE_CENTS).toBe(11000);
-    expect(COMBO_SAVINGS_CENTS).toBe(7300);
+    expect(COMBO_SAVINGS_CENTS).toBe(6400);
   });
 
   it("inclui somente os 4 cursos restantes e 90 receitas", () => {
