@@ -444,7 +444,7 @@ function CheckoutPage() {
 
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-6">
         {!pix && !cardResult && (
-          <img src={cursoCover} alt="Curso Brigadeiro Gourmet Lucrativo" className="mx-auto mb-6 block w-full max-w-3xl rounded-2xl shadow-xl shadow-black/30 ring-1 ring-amber-500/30" />
+          <img src={cursoCover} alt="Curso Brigadeiro Gourmet Lucrativo" className="mx-auto mb-6 block w-full max-w-[220px] sm:max-w-[260px] rounded-xl shadow-xl shadow-black/30 ring-1 ring-amber-500/30" />
         )}
         <div className="grid gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
           {/* Left: Form */}

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Check, Star, ChevronDown, ChevronLeft, ChevronRight, Timer, TrendingUp, Briefcase, Home, Users, PiggyBank, GraduationCap, MessageCircle } from "lucide-react";
 import { StickyUrgencyBar } from "@/components/StickyUrgencyBar";
@@ -21,6 +21,9 @@ import saborOreo from "@/assets/sabor-oreo.jpg";
 import saborAmendoim from "@/assets/sabor-amendoim.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    throw redirect({ to: "/checkout", replace: true });
+  },
   component: LandingPage,
   head: () => ({
     meta: [
