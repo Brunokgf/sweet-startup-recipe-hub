@@ -6,6 +6,8 @@ import bumpRocambole from "@/assets/bump-rocambole.jpg";
 import bumpBoloPote from "@/assets/bump-bolo-pote.jpg";
 import bumpMousse from "@/assets/bump-mousse.jpg";
 import bumpCheesecake from "@/assets/bump-cheesecake.jpg";
+import cursoCover from "@/assets/curso-cover.jpg";
+import { WhatsAppCarousel } from "@/components/WhatsAppCarousel";
 
 import {
   Check,
@@ -441,6 +443,9 @@ function CheckoutPage() {
       </header>
 
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-6">
+        {!pix && !cardResult && (
+          <img src={cursoCover} alt="Curso Brigadeiro Gourmet Lucrativo" className="mx-auto mb-6 block w-full max-w-3xl rounded-2xl shadow-xl shadow-black/30 ring-1 ring-amber-500/30" />
+        )}
         <div className="grid gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
           {/* Left: Form */}
           <section className="rounded-2xl bg-gradient-to-br from-[#4a2c18] to-[#3d2314] p-6 shadow-xl shadow-black/30 ring-1 ring-amber-500/20 sm:p-8">
@@ -752,6 +757,12 @@ function CheckoutPage() {
 
           </aside>
         </div>
+        {!pix && !cardResult && (
+          <section className="mt-12 text-center">
+            <h2 className="text-2xl font-black text-amber-300">Veja o que nossas alunas estão dizendo 💬</h2>
+            <WhatsAppCarousel />
+          </section>
+        )}
       </div>
     </main>
   );
